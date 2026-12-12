@@ -1,0 +1,64 @@
+# Cinder Spire — a roguelike deckbuilder
+
+Climb fifteen floors of a burning tower. Build your deck card by card, hoard relics,
+read every enemy's intent, and face **THE ASHEN KING** at the top. One run takes
+roughly 10–20 minutes; death is permanent and the spire is patient.
+
+Built fresh on 12 Dec 2026 for the make.fun bounty
+`best-roguelike-deckbuilder-game-20261212-1600`. All code, art (inline SVG/CSS),
+names and sounds (WebAudio) are original. No external assets, no network requests:
+`game/index.html` is a single self-contained file that plays offline in desktop Chrome.
+
+## Play
+
+```sh
+node serve.ts          # serves game/ at http://localhost:8080
+# or simply open game/index.html in Chrome
+```
+
+- **Mouse:** click glowing map nodes, click cards, click a glowing enemy to aim.
+- **Keyboard:** `1`–`9` play a card, `E` / `Space` end turn, `D` view deck, `Esc` cancel/close.
+- `?seed=<n>` starts a deterministic run; `?sim=300` runs the balance simulation
+  (greedy AI vs random AI) and prints the result.
+
+## What's inside
+
+- **Branching map** — 15 floors of ⚔️ combat, 💀 elites (relic drops), 🛒 shops,
+  🔥 rest/upgrade sites, ❓ mystery events, and a 👑 boss.
+- **Turn-based card combat** — 3 Energy, draw 5, Block, Strength, Vulnerable, Weak,
+  Burn; every enemy telegraphs its next move with exact numbers (damage × hits,
+  block, buff, debuff) plus a total "incoming" readout.
+- **30 cards** across starter/common/uncommon/rare, each with an upgraded `+` form:
+  multi-hit, AoE, exhaust, powers (retain-Block, thorns, extra draw, growing Strength),
+  execute, self-damage gambles, gold and healing riders.
+- **13 enemies** (imps to the Ashen King) with distinct move sets, and **12 relics**.
+- **Deckbuilding economy** — pick 1 of 3 cards after combat (or skip), buy cards/relics
+  and card removal at shops, heal or upgrade at rest sites, gamble at mystery events.
+- Generated sound effects with a mute toggle, combat log, floating damage numbers,
+  help overlay, and an end-of-run stat screen.
+
+## Balance verification
+
+Headless-Chrome simulation of full runs (same engine as the game, `?sim=300`):
+
+- Greedy AI (blocks incoming damage, takes lethals, paths by HP/gold): **11.3% wins**,
+  average floor reached 10.7 / 15.
+- Random AI: **0% wins**, average floor 5.2 / 15.
+
+A click-through test (title → map → combat → card play with targeting → end turn →
+reward → deck view) passes with zero console errors.
+
+## Bundle layout (make.fun kit)
+
+```
+main.ts                  Node 22 entry: copies game/ + screenshots/ to /output,
+                         writes /output/dossier.json via the vendored kit library
+vendor/makefun-game.ts   copied unchanged from the official kit
+game/index.html          the whole game (inline CSS/JS/SVG, offline)
+screenshots/             4 gameplay renders (1-combat.jpg is the cover)
+LICENSE                  MIT
+serve.ts                 local static server for game/ (dev convenience)
+transcripts/             build-session transcript for this entry
+```
+
+Local check: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts`
