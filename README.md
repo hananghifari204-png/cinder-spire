@@ -4,9 +4,13 @@
 
 # Cinder Spire — a roguelike deckbuilder
 
-Climb fifteen floors of a burning tower. Build your deck card by card, hoard relics,
-read every enemy's intent, and face **THE ASHEN KING** at the top. One run takes
-roughly 10–20 minutes; death is permanent and the spire is patient.
+**Climb a burning tower, one card at a time.** Cinder Spire is a complete roguelike
+deckbuilder in a single offline file: a **15-floor branching climb** of combats, elites,
+shops, rest sites and mystery events; **30 cards** (every one with an upgraded form) and
+**12 relics** to build your deck around; **13 enemies plus THE ASHEN KING** on the throne;
+and **intent-based tactical combat** — every foe telegraphs its exact next move, so every
+turn is a readable puzzle of damage, Block and timing. Runs take 10–20 minutes, death is
+permanent, and the spire is patient.
 
 Built fresh on 12 Dec 2026 for the make.fun bounty
 `best-roguelike-deckbuilder-game-20261212-1600`. All code, art (inline SVG/CSS),
@@ -59,7 +63,7 @@ main.ts                  Node 22 entry: copies game/ + screenshots/ to /output,
                          writes /output/dossier.json via the vendored kit library
 vendor/makefun-game.ts   copied unchanged from the official kit
 game/index.html          the whole game (inline CSS/JS/SVG, offline)
-screenshots/             4 gameplay renders (1-combat.jpg is the cover)
+screenshots/             4 gameplay renders (01-combat.jpg is the cover)
 LICENSE                  MIT
 serve.ts                 local static server for game/ (dev convenience)
 transcripts/             build-session transcript for this entry
