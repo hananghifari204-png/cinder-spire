@@ -6,8 +6,8 @@
 
 **Climb a burning tower, one card at a time.** Cinder Spire is a complete roguelike
 deckbuilder in a single offline file: a **15-floor branching climb** of combats, elites,
-shops, rest sites and mystery events; **30 cards** (every one with an upgraded form) and
-**12 relics** to build your deck around; **13 enemies plus THE ASHEN KING** on the throne;
+shops, rest sites and mystery events; **29 cards** (every one with an upgraded form) and
+**12 relics** to build your deck around; **13 enemies** — imps, elites and **THE ASHEN KING** on the throne;
 and **intent-based tactical combat** — every foe telegraphs its exact next move, so every
 turn is a readable puzzle of damage, Block and timing. Runs take 10–20 minutes, death is
 permanent, and the spire is patient.
@@ -36,7 +36,7 @@ node serve.ts          # serves game/ at http://localhost:8080
 - **Turn-based card combat** — 3 Energy, draw 5, Block, Strength, Vulnerable, Weak,
   Burn; every enemy telegraphs its next move with exact numbers (damage × hits,
   block, buff, debuff) plus a total "incoming" readout.
-- **30 cards** across starter/common/uncommon/rare, each with an upgraded `+` form:
+- **29 cards** across starter/common/uncommon/rare, each with an upgraded `+` form:
   multi-hit, AoE, exhaust, powers (retain-Block, thorns, extra draw, growing Strength),
   execute, self-damage gambles, gold and healing riders.
 - **13 enemies** (imps to the Ashen King) with distinct move sets, and **12 relics**.
